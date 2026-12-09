@@ -147,37 +147,7 @@
   </style>
 </head>
 <body>
- <!-- Version text in the top right corner -->
-<script>
-const timestamp = document.getElementById("updated");
-const date = new Date(timestamp.dateTime);
-
-function updateTimestamp() {
-  const seconds = Math.round((date - new Date()) / 1000);
-
-  const units = [
-    ["year", 31536000],
-    ["month", 2592000],
-    ["day", 86400],
-    ["hour", 3600],
-    ["minute", 60],
-    ["second", 1]
-  ];
-
-  const [unit, divisor] =
-    units.find(([u, d]) => Math.abs(seconds) >= d)
-    || units[units.length - 1];
-
-  timestamp.textContent = new Intl.RelativeTimeFormat(
-    navigator.language,
-    { numeric: "auto" }
-  ).format(Math.round(seconds / divisor), unit);
-}
-
-updateTimestamp();
-setInterval(updateTimestamp, 30000);
-</script>
-  <!-- Main container for content -->
+ <!-- Main container for content -->
   <div class="container">
     <!-- Profile picture -->
     <img src="https://i.imgur.com/sDg5mCi_d.jpeg?maxwidth=520&shape=thumb&fidelity=high" alt="Profile Picture" class="profile-pic" />
@@ -221,32 +191,7 @@ setInterval(updateTimestamp, 30000);
 
 
 
-  <script>
-const lastfmUser = "blackhawkwt"; // Your Last.fm username
-const apiKey = "5b378f8fee6fc3302a7ef1402bc53e5a"; // Your Last.fm API key
-
-async function updateNowPlaying() {
-  const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastfmUser}&api_key=${apiKey}&format=json&limit=1`;
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    const track = data.recenttracks.track[0];
-    const nowPlayingDiv = document.getElementById("now-playing");
-    if (track && track["@attr"] && track["@attr"].nowplaying === "true") {
-      nowPlayingDiv.innerHTML = `<i class="fab fa-lastfm"></i> Listening To: <strong>${track.artist["#text"]} - ${track.name}</strong>`;
-    } else if (track) {
-      nowPlayingDiv.innerHTML = `<i class="fab fa-lastfm"></i> Last Listened to: <strong>${track.artist["#text"]} - ${track.name}</strong>`;
-    } else {
-      nowPlayingDiv.innerHTML = `<i class="fab fa-lastfm"></i> Not listening to anything`;
-    }
-  } catch (e) {
-    document.getElementById("now-playing").innerHTML = `<i class="fab fa-lastfm"></i> Unable to load their now playing`;
-  }
-}
-
-// Update every 30 seconds
-updateNowPlaying();
-setInterval(updateNowPlaying, 30000);
+  
 </script>
 </body>
 </html>
