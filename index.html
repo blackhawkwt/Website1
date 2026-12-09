@@ -148,7 +148,35 @@
 </head>
 <body>
  <!-- Version text in the top right corner -->
-<div class="version-label">Version 1.073 (12/8/26)</div>
+<script>
+const timestamp = document.getElementById("updated");
+const date = new Date(timestamp.dateTime);
+
+function updateTimestamp() {
+  const seconds = Math.round((date - new Date()) / 1000);
+
+  const units = [
+    ["year", 31536000],
+    ["month", 2592000],
+    ["day", 86400],
+    ["hour", 3600],
+    ["minute", 60],
+    ["second", 1]
+  ];
+
+  const [unit, divisor] =
+    units.find(([u, d]) => Math.abs(seconds) >= d)
+    || units[units.length - 1];
+
+  timestamp.textContent = new Intl.RelativeTimeFormat(
+    navigator.language,
+    { numeric: "auto" }
+  ).format(Math.round(seconds / divisor), unit);
+}
+
+updateTimestamp();
+setInterval(updateTimestamp, 30000);
+</script>
   <!-- Main container for content -->
   <div class="container">
     <!-- Profile picture -->
